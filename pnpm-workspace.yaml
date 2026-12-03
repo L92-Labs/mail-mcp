@@ -6,3 +6,6 @@ allowBuilds:
   esbuild: true
   workerd: true
   core-js-pure: false
+
+overrides:
+  miniflare>ws: ^8.23.0
