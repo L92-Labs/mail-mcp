@@ -24,7 +24,7 @@
   },
   "devDependencies": {
     "@types/mailparser": "^3.9.0",
-    "@types/node": "^22.20.7",
+    "@types/node": "^26.6.11",
     "@types/nodemailer": "^6.4.24",
     "tsx": "^4.23.15",
     "typescript": "^5.9.3"
