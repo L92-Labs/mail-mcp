@@ -18,7 +18,7 @@
     "deploy:worker": "pnpm --filter @mail-mcp/worker deploy"
   },
   "devDependencies": {
-    "@types/node": "^22.20.7",
+    "@types/node": "^26.6.11",
     "typescript": "^5.9.3",
     "vitest": "^4.1.12"
   },
