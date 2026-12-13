@@ -209,7 +209,7 @@ The container is read-only, runs as non-root, has a `/health` healthcheck, and d
 
 ## Node / stdio (Claude Desktop, Cursor)
 
-Use Node 22.20.0 or later on the Node 22 line and Corepack. From the repository root, copy `.env.example` to
+Use Node 24 and Corepack. From the repository root, copy `.env.example` to
 `.env` and edit the mailbox settings and mode before launching the client.
 <!-- source: CONTRIBUTING.md:3; pnpm-lock.yaml:627-631,118-120,1852; .env.example:1; apps/node/src/index.ts:7 -->
 
@@ -234,7 +234,7 @@ pnpm build
 
 ## Cloudflare Workers
 
-Use Node 22.20.0 or later on the Node 22 line, Corepack and an authenticated Wrangler session. Replace the KV ID
+Use Node 24, Corepack and an authenticated Wrangler session. Replace the KV ID
 in `wrangler.toml` after creating the namespace. Before setting secrets or deploying,
 update the Wrangler vars to match your accounts and mode. The checked-in
 `DEFAULT_EMAIL_ACCOUNT = "default"` requires an account named `default`. If your
@@ -271,7 +271,7 @@ see [event semantics](docs/usage.md#events-and-cache).
 
 ## Test
 
-From a fresh clone, use Node 22.20.0 or later on the Node 22 line and Corepack. The local E2E suite also needs
+From a fresh clone, use Node 24 and Corepack. The local E2E suite also needs
 Bash, a running Docker daemon, and free ports (defaults: IMAP `13143`, SMTP
 `13025`, MCP `8797`). Run these from the repo root.
 <!-- source: CONTRIBUTING.md:3; pnpm-lock.yaml:627-631,118-120,1852; scripts/e2e.sh:11; scripts/e2e.sh:35 -->

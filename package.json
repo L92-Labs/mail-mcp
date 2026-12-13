@@ -5,7 +5,7 @@
   "description": "SMTP/IMAP MCP — Docker or Cloudflare Workers, pull or pull+push",
   "license": "MIT",
   "type": "module",
-  "packageManager": "pnpm@10.18.0",
+  "packageManager": "pnpm@10.34.10",
   "scripts": {
     "build": "pnpm --filter @mail-mcp/core build && pnpm --filter @mail-mcp/node build",
     "typecheck": "pnpm -r typecheck",
@@ -18,11 +18,11 @@
     "deploy:worker": "pnpm --filter @mail-mcp/worker deploy"
   },
   "devDependencies": {
-    "@types/node": "^22.20.8",
+    "@types/node": "^24.19.5",
     "typescript": "^7.0.2",
     "vitest": "^5.1.2"
   },
   "engines": {
-    "node": ">=20.0.0"
+    "node": ">=24.0.0"
   }
 }
