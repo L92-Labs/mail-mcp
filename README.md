@@ -1,16 +1,16 @@
 # mail-mcp
 
+[![CI](https://github.com/L92-Labs/mail-mcp/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/L92-Labs/mail-mcp/actions/workflows/ci.yml) [![Release](https://img.shields.io/github/v/release/L92-Labs/mail-mcp)](https://github.com/L92-Labs/mail-mcp/releases) [![Docker image](https://img.shields.io/badge/Docker-GHCR-2496ED?logo=docker&logoColor=white)](https://github.com/orgs/L92-Labs/packages/container/package/mail-mcp) [![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
+
 IMAP/SMTP **MCP** server for L92 Labs. Give your MCP client one endpoint to read,
 search, organize, draft, send, reply and forward across several mailboxes.
 Mail stays on the mail server. Node and Docker use environment variables for configuration. Workers also use Wrangler bindings and triggers.
 <!-- source: package.json:5; packages/core/src/dispatch.ts:93; apps/node/src/server.ts:163; docs/usage.md:157; docs/usage.md:181; apps/worker/wrangler.toml:6 -->
 
-## Quick start: build with Docker
+## Quick start: published image
 
-If you already cloned the repository, start at `cp .env.example .env` in its root. You’ll need
-Docker with Compose v2 or later and `--wait` support, a Docker builder that
-supports `HEALTHCHECK --start-interval`, curl, OpenSSL and IMAP credentials.
-<!-- source: Dockerfile:24; docker-compose.yml:1; docker compose up --help; .env.example:8; .env.example:41; README.md at origin/main:19 -->
+Requires Docker Compose v2 with `--wait` support, curl, OpenSSL and IMAP
+credentials.
 
 ```bash
 git clone https://github.com/L92-Labs/mail-mcp.git
@@ -22,9 +22,9 @@ openssl rand -hex 32
 # For Compose, single-quote the entire JSON value to preserve literal dollar signs.
 # Paste token into MCP_BEARER_TOKEN.
 # Set MAIL_MODE=draft.
-docker compose up -d --build --wait
-curl --fail \
-  http://127.0.0.1:8787/health
+docker compose -f docker-compose.image.yml pull
+docker compose -f docker-compose.image.yml up -d --wait
+curl --fail http://127.0.0.1:8787/health
 ```
 <!-- source: .env.example:1; .env.example:3; .env.example:43; README.md at origin/main:17; docker-compose.yml:7; docker-compose.image.yml:5; docker compose up --help; https://docs.docker.com/compose/how-tos/environment-variables/variable-interpolation/#env-file-syntax -->
 
@@ -33,45 +33,53 @@ Connect a Streamable HTTP MCP client to `http://127.0.0.1:8787/mcp` with
 Call `accounts_list`, then `folders_list` to verify IMAP access.
 <!-- source: docker-compose.yml:9; apps/node/src/server.ts:145; docs/usage.md:3 -->
 
+Set `MAIL_MCP_IMAGE=ghcr.io/l92-labs/mail-mcp:0.4.0` in `.env` to select a
+release, or use `ghcr.io/l92-labs/mail-mcp@sha256:<digest>` for a pinned image.
+The publisher uses `latest` for the highest stable release, exact SemVer for
+releases and `sha-<full-commit>` for commit builds. To update or roll back,
+select an image and repeat `pull` and `up -d --wait`.
+
+## Example MCP calls
+
+Call the tools from your connected MCP client with these JSON arguments. This
+example uses the `work` account from `.env.example`.
+
+| Goal | Tool | Arguments |
+|------|------|-----------|
+| List configured accounts | `accounts_list` | `{}` |
+| Verify IMAP and list folders | `folders_list` | `{"account_name":"work"}` |
+| Find ten unread messages | `emails_find` | `{"account_name":"work","folder":"INBOX","filters":{"is_unread":true},"limit":10}` |
+
+![mail-mcp tool preview showing mailbox listing, message search, message retrieval, and drafts](docs/tool-preview.svg)
+
 ## Install and deploy options
 
 | Option | Entry | Good for |
 |--------|-------|----------|
-| [Docker source build](#quick-start-build-with-docker) | Streamable HTTP `/mcp` | Primary runtime. Run locally or add a Cloudflare Tunnel and MCP portal. <!-- source: docker-compose.yml:1; docker-compose.yml:24; apps/node/src/server.ts:151 --> |
-| [Docker published image](#quick-start-published-image) | Streamable HTTP `/mcp` | Use the same Docker runtime without building the image. <!-- source: docker-compose.image.yml:1; apps/node/src/server.ts:151 --> |
+| [Docker published image](#quick-start-published-image) | Streamable HTTP `/mcp` | Run a released image locally or add a Cloudflare Tunnel. |
+| [Docker source build](#quick-start-build-with-docker) | Streamable HTTP `/mcp` | Test local changes in the Docker runtime. |
 | [Node / stdio](#node--stdio-claude-desktop-cursor) | stdio | Local clients such as Claude Desktop and Cursor. <!-- source: apps/node/src/index.ts:15; README.md at origin/main:128 --> |
 | [Cloudflare Workers](#cloudflare-workers) | `/mcp` | Hosted MCP with KV cursors and Cron. <!-- source: apps/worker/src/index.ts:37; apps/worker/wrangler.toml:6 --> |
 
 See [tool examples and troubleshooting](docs/usage.md),
 [releases and manual image publishing](docs/releases.md),
-[contributing](CONTRIBUTING.md) and [security](SECURITY.md).
+[contributing](CONTRIBUTING.md), [security](SECURITY.md) and
+[changelog](CHANGELOG.md).
 
-## Quick start: published image
+## Quick start: build with Docker
 
-In a fresh clone, follow the [source-build setup](#quick-start-build-with-docker)
-through editing `.env`, then run the commands below. Both Compose recipes load the same `.env` file.
-The image must already be published. Anonymous pulls require a public GHCR package.
-<!-- source: docker-compose.yml:7; docker-compose.image.yml:5; docs/releases.md:81 -->
+Clone the repository and edit `.env` using the
+[published-image setup](#quick-start-published-image), then run the commands
+below. The builder must support `HEALTHCHECK --start-interval`.
 
 ```bash
-docker compose -f docker-compose.image.yml pull
-docker compose -f docker-compose.image.yml up -d --wait
-curl --fail \
-  http://127.0.0.1:8787/health
+docker compose up -d --build --wait
+curl --fail http://127.0.0.1:8787/health
 ```
-<!-- source: README.md at origin/main:20; docker-compose.image.yml:3; Dockerfile:24; docker compose up --help -->
 
-Use the same MCP client settings as for the source build. For remote clients, use
-an HTTPS endpoint. Use the [tunnel setup](#deploy-docker--cloudflare-tunnel--mcp-portal)
-and follow the published-image command and public readiness check in that section.
-<!-- source: docker-compose.image.yml:6; docker-compose.image.yml:13; docs/usage.md:3; SECURITY.md:7 -->
-
-Set `MAIL_MCP_IMAGE=ghcr.io/l92-labs/mail-mcp:0.2.0` in `.env` to select a
-release, or use `ghcr.io/l92-labs/mail-mcp@sha256:<digest>` for a pinned image.
-The publisher uses `latest` for the highest stable release, exact SemVer for
-releases and `sha-<full-commit>` for commit builds. Main-branch builds and
-prereleases leave `latest` unchanged.
-<!-- source: docker-compose.image.yml:4; docs/releases.md:1; scripts/image-tags.mjs:10 -->
+Both Compose recipes use the same client settings. For remote clients, use
+the HTTPS endpoint from the
+[tunnel setup](#deploy-docker--cloudflare-tunnel--mcp-portal).
 
 Inspired by [email-smtp-imap-mcp](https://github.com/samihalawa/email-smtp-imap-mcp).
 Workers use TCP-socket clients (`cf-imap`, `worker-mailer`). The project has
