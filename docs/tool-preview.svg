@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 460">
+  <rect width="800" height="460" fill="#191b1e"/>
+  <g transform="translate(40 36)" fill="none" stroke="#85dfbb" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"><rect x="5" y="11" width="54" height="42" rx="6"/><path d="m6 15 26 20 26-20"/></g>
+  <g font-family="monospace" fill="#f4f4ef">
+    <text x="130" y="82" font-size="38" font-weight="bold">mail-mcp</text>
+    <text x="758" y="78" text-anchor="end" fill="#85dfbb" font-size="18" letter-spacing="2">TOOL REFERENCE</text>
+    <g transform="translate(42 136)">
+      <path d="M0 0h716" stroke="#404449"/>
+      <text y="46" fill="#85dfbb" font-size="23">accounts_list</text>
+      <text x="330" y="46" font-size="23" font-family="sans-serif">List connected mailboxes</text>
+    </g>
+    <g transform="translate(42 210)">
+      <path d="M0 0h716" stroke="#404449"/>
+      <text y="46" fill="#85dfbb" font-size="23">emails_find</text>
+      <text x="330" y="46" font-size="23" font-family="sans-serif">Search across messages</text>
+    </g>
+    <g transform="translate(42 284)">
+      <path d="M0 0h716" stroke="#404449"/>
+      <text y="46" fill="#85dfbb" font-size="23">email_get</text>
+      <text x="330" y="46" font-size="23" font-family="sans-serif">Read a message</text>
+    </g>
+    <g transform="translate(42 358)">
+      <path d="M0 0h716" stroke="#404449"/>
+      <text y="46" fill="#85dfbb" font-size="23">email_draft</text>
+      <text x="330" y="46" font-size="23" font-family="sans-serif">Save a draft over IMAP</text>
+    </g>
+  </g>
+</svg>

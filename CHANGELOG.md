@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.4.1 — 2026-12-13
+
+- Report missing IMAP mailbox status explicitly when getting the latest UID.
+- Update mail clients, the MCP SDK, TypeScript and container CI dependencies.
+
 ## 0.4.0 — 2026-11-15
 
 - Sieve filter script management (RFC 5804 ManageSieve): six `sieve_*` tools —
