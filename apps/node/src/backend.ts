@@ -222,6 +222,11 @@ async function buildRaw(msg: OutgoingMessage): Promise<Buffer> {
   });
 }
 
+export function highestUid(status: false | { uidNext?: number }): number {
+  if (!status) throw new Error("IMAP server did not return mailbox status");
+  return Math.max(0, (status.uidNext ?? 1) - 1);
+}
+
 export function createNodeBackend(): MailBackend {
   return {
     async listFolders(account) {
@@ -416,7 +421,7 @@ export function createNodeBackend(): MailBackend {
     async getHighestUid(account, folder) {
       return withImap(account, async (client) => {
         const status = await client.status(folder, { uidNext: true });
-        return Math.max(0, (status.uidNext ?? 1) - 1);
+        return highestUid(status);
       });
     },
 

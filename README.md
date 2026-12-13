@@ -7,12 +7,14 @@ Mail stays on the mail server. Node and Docker use environment variables for con
 
 ## Quick start: build with Docker
 
-From a fresh clone, run the following in the repository root. You'll need
+If you already cloned the repository, start at `cp .env.example .env` in its root. You’ll need
 Docker with Compose v2 or later and `--wait` support, a Docker builder that
 supports `HEALTHCHECK --start-interval`, curl, OpenSSL and IMAP credentials.
 <!-- source: Dockerfile:24; docker-compose.yml:1; docker compose up --help; .env.example:8; .env.example:41; README.md at origin/main:19 -->
 
 ```bash
+git clone https://github.com/L92-Labs/mail-mcp.git
+cd mail-mcp
 cp .env.example .env
 openssl rand -hex 32
 # Edit .env before starting Compose.

@@ -16,17 +16,17 @@
   "dependencies": {
     "@mail-mcp/core": "workspace:*",
     "@modelcontextprotocol/sdk": "^1.32.2",
-    "dotenv": "^16.6.1",
-    "imapflow": "^1.7.8",
-    "mailparser": "^3.15.2",
-    "nodemailer": "^10.6.3",
+    "dotenv": "^18.0.10",
+    "imapflow": "^2.12.3",
+    "mailparser": "^3.15.4",
+    "nodemailer": "^10.6.6",
     "zod": "^4.6.7"
   },
   "devDependencies": {
-    "@types/mailparser": "^3.9.0",
-    "@types/node": "^22.20.7",
-    "@types/nodemailer": "^6.4.24",
-    "tsx": "^4.23.15",
-    "typescript": "^5.9.3"
+    "@types/mailparser": "^3.10.0",
+    "@types/node": "^22.20.8",
+    "@types/nodemailer": "^8.0.2",
+    "tsx": "^4.23.16",
+    "typescript": "^7.0.2"
   }
 }
