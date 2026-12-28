@@ -15,10 +15,10 @@
   },
   "dependencies": {
     "@mail-mcp/core": "workspace:*",
-    "@modelcontextprotocol/sdk": "^1.32.2",
+    "@modelcontextprotocol/sdk": "^1.32.3",
     "dotenv": "^18.0.10",
-    "imapflow": "^2.12.3",
-    "mailparser": "^3.15.4",
+    "imapflow": "^2.15.2",
+    "mailparser": "^3.15.10",
     "nodemailer": "^10.6.6",
     "zod": "^4.6.7"
   },
